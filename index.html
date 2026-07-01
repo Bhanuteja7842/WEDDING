@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation | SaiPriya & Thirupathi</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@100;200;300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* -------------------------------------------------------------
+       1. DESIGN SYSTEM & RESET
+       ------------------------------------------------------------- */
+    :root {
+      /* Palette */
+      --bg-color: #f6f4ef;
+      --card-bg: #faf9f6;
+      --text-main: #2b2a27;
+      --text-muted: #6b6a63;
+      --gold-primary: #c5a059;
+      --gold-light: #f5e0a9;
+      --gold-dark: #8c6a2d;
+      --sage-envelope: #2e3d36;
+      --sage-envelope-shadow: #1c2622;
+      --sage-envelope-light: #3e5249;
+
+      /* Typography */
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Montserrat', sans-serif;
+
+      /* Easing & Timing */
+      --ease-custom: cubic-bezier(0.25, 1, 0.5, 1);
+      --transition-long: 1.2s var(--ease-custom);
+      --transition-medium: 0.6s var(--ease-custom);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      overflow: hidden;
+      /* Controlled by JS transition once seal is broken */
+    }
+
+    /* Fixed Canvas Background */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Scroll Container */
+    .main-scroll-wrapper {
+      width: 100%;
+      height: 100%;
+      overflow-y: hidden;
+      /* Switch to auto/scroll in JS */
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* -------------------------------------------------------------
+       2. STICKY NAVIGATION BAR
+       ------------------------------------------------------------- */
+    .nav-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4%;
+      z-index: 100;
+      background-color: rgba(246, 244, 239, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.8s var(--ease-custom), transform 0.8s var(--ease-custom);
+    }
+
+    .nav-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--gold-primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* -------------------------------------------------------------
+       3. HERO AREA & ENVELOPE OPENING
+       ------------------------------------------------------------- */
+    .hero-section {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      perspective: 1500px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 380px;
+      height: 520px;
+      transform-style: preserve-3d;
+      transition: transform var(--transition-long), opacity var(--transition-long);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: var(--sage-envelope);
+      border-radius: 4px;
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.25),
+        inset 0 0 40px rgba(0, 0, 0, 0.15);
+      transform-style: preserve-3d;
+      transition: transform var(--transition-long), opacity var(--transition-long), filter var(--transition-long);
+    }
+
+    .envelope-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: var(--sage-envelope);
+      border-radius: 4px;
+      z-index: 1;
+      overflow: hidden;
+      transform: translateZ(-2px);
+    }
+
+    .envelope-back::after {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      background: linear-gradient(135deg, #f0e6d2 0%, #e2d2b8 100%);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      opacity: 0.9;
+    }
+
+    .envelope-flap-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background-color: var(--sage-envelope-light);
+      clip-path: polygon(0 0, 0 100%, 100% 50%);
+      z-index: 3;
+      transform: translateZ(1px);
+    }
+
+    .envelope-flap-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background-color: var(--sage-envelope-light);
+      clip-path: polygon(100% 0, 100% 100%, 0 50%);
+      z-index: 3;
+      transform: translateZ(1px);
+    }
+
+    .envelope-flap-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background-color: var(--sage-envelope);
+      clip-path: polygon(0 100%, 100% 100%, 50% 25%);
+      z-index: 4;
+      transform: translateZ(2px);
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+    }
+
+    .envelope-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 45%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      z-index: 5;
+      transform: rotateX(0deg) translateZ(3px);
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .flap-outer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: var(--sage-envelope-light);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      backface-visibility: hidden;
+      z-index: 2;
+    }
+
+    .flap-inner {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #f0e6d2 0%, #e2d2b8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      backface-visibility: hidden;
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(4px);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-light) 0%, var(--gold-primary) 70%, var(--gold-dark) 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+      z-index: 6;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform var(--transition-medium), opacity var(--transition-medium);
+    }
+
+    .wax-seal::before {
+      content: 'S&T';
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 500;
+      color: #faf9f6;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      width: 110%;
+      height: 110%;
+      border-radius: 48% 52% 45% 55% / 50% 48% 52% 50%;
+      background: inherit;
+      z-index: -1;
+      opacity: 0.95;
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) translateZ(4px) scale(1.05);
+    }
+
+    .seal-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(1px);
+      width: 80px;
+      height: 80px;
+      border: 1px solid var(--gold-primary);
+      border-radius: 50%;
+      opacity: 0.6;
+      pointer-events: none;
+      animation: pulse-ring 2.5s infinite var(--ease-custom);
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: translate(-50%, -50%) scale(0.85);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    .open-prompt {
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      animation: drift-fade 2s infinite ease-in-out alternate;
+    }
+
+    @keyframes drift-fade {
+      0% {
+        transform: translate(-50%, 0);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translate(-50%, -5px);
+        opacity: 0.9;
+      }
+    }
+
+    /* Card Container */
+    .card-container {
+      position: absolute;
+      width: 350px;
+      height: 480px;
+      z-index: 2;
+      transform: translateZ(0px) translateY(0px) scale(0.95);
+      transition: transform var(--transition-long);
+      transform-style: preserve-3d;
+    }
+
+    .invitation-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: var(--card-bg);
+      border-radius: 4px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(220, 215, 200, 0.5);
+      padding: 35px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out;
+    }
+
+    .card-border-outer {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      pointer-events: none;
+      transform: translateZ(5px);
+    }
+
+    .card-border-inner {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      right: 4px;
+      bottom: 4px;
+      border: 1px solid rgba(197, 160, 89, 0.15);
+    }
+
+    .paper-texture {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: radial-gradient(circle, #000 1px, transparent 1px);
+      background-size: 3px 3px;
+    }
+
+    .shimmer-overlay {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 65%);
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      transform: translateZ(10px);
+    }
+
+    .invitation-card:hover .shimmer-overlay {
+      opacity: 1;
+    }
+
+    .card-element {
+      opacity: 0;
+      transform: translateY(15px) translateZ(15px);
+      transition: opacity 0.8s var(--ease-custom), transform 0.8s var(--ease-custom);
+    }
+
+    .card-header-top {
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .card-couple-names {
+      margin: 10px 0;
+      transform: translateZ(25px);
+    }
+
+    .foil-text {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 400;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 35%, #fff1cc 50%, var(--gold-primary) 65%, var(--gold-dark) 100%);
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: foil-shine 6s linear infinite;
+      display: block;
+    }
+
+    .foil-text-ampersand {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 24px;
+      color: var(--gold-primary);
+    }
+
+    @keyframes foil-shine {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .card-tagline {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 260px;
+    }
+
+    .card-divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-primary), transparent);
+      position: relative;
+    }
+
+    .card-divider::after {
+      content: '⬥';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 9px;
+      color: var(--gold-primary);
+      background-color: var(--card-bg);
+      padding: 0 4px;
+    }
+
+    .card-datetime {
+      margin: 5px 0;
+    }
+
+    .card-date {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .card-time {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .card-venue-name {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .card-venue-address {
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .rsvp-trigger {
+      display: inline-block;
+      padding: 10px 30px;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-main);
+      background-color: transparent;
+      border: 1px solid var(--gold-primary);
+      border-radius: 20px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s var(--ease-custom);
+      z-index: 1;
+      transform: translateZ(10px);
+    }
+
+    .rsvp-trigger::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+      z-index: -1;
+      transition: width 0.4s var(--ease-custom);
+    }
+
+    .rsvp-trigger:hover {
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(197, 160, 89, 0.2);
+    }
+
+    .rsvp-trigger:hover::before {
+      width: 100%;
+    }
+
+    /* Scroll Indicator (Bouncing Arrow) */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease 1s;
+      z-index: 10;
+    }
+
+    .scroll-indicator.visible {
+      opacity: 0.8;
+      pointer-events: auto;
+    }
+
+    .scroll-text {
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .scroll-arrow {
+      width: 12px;
+      height: 12px;
+      border-bottom: 2px solid var(--gold-primary);
+      border-right: 2px solid var(--gold-primary);
+      transform: rotate(45deg);
+      animation: bounce 1.8s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(45deg);
+      }
+
+      50% {
+        transform: translateY(6px) rotate(45deg);
+      }
+    }
+
+    /* Phased opening states */
+    .envelope-wrapper.seal-broken .wax-seal {
+      transform: translate(-50%, -50%) translateZ(4px) scale(0.3);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.seal-broken .seal-ring,
+    .envelope-wrapper.seal-broken .open-prompt {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .envelope-wrapper.flap-open .envelope-flap-top {
+      transform: rotateX(180deg) translateZ(1px);
+    }
+
+    .envelope-wrapper.card-slide-out .card-container {
+      transform: translateZ(4px) translateY(-260px) scale(0.98);
+      z-index: 6;
+    }
+
+    .envelope-wrapper.scene-focused .envelope-body {
+      transform: translateY(120px) translateZ(-250px) rotateX(15deg);
+      opacity: 0.15;
+      filter: blur(4px);
+      pointer-events: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .envelope-wrapper.scene-focused .card-container {
+      transform: translateZ(120px) translateY(-10px) scale(1.03);
+      z-index: 20;
+    }
+
+    .envelope-wrapper.scene-focused .card-element {
+      opacity: 1;
+      transform: translateY(0) translateZ(0);
+    }
+
+    .envelope-wrapper.scene-focused .card-element:nth-child(1) {
+      transition-delay: 0.2s;
+    }
+
+    .envelope-wrapper.scene-focused .card-element:nth-child(2) {
+      transition-delay: 0.35s;
+    }
+
+    .envelope-wrapper.scene-focused .card-element:nth-child(3) {
+      transition-delay: 0.5s;
+    }
+
+    .envelope-wrapper.scene-focused .card-element:nth-child(4) {
+      transition-delay: 0.65s;
+    }
+
+    .envelope-wrapper.scene-focused .card-element:nth-child(5) {
+      transition-delay: 0.8s;
+    }
+
+    .envelope-wrapper.scene-focused .card-element:nth-child(6) {
+      transition-delay: 0.95s;
+    }
+
+    .envelope-wrapper.scene-focused .card-element:nth-child(7) {
+      transition-delay: 1.1s;
+    }
+
+
+    /* -------------------------------------------------------------
+       4. GENERIC SECTION AND GRID STYLING
+       ------------------------------------------------------------- */
+    .section {
+      width: 100%;
+      min-height: 100vh;
+      padding: 100px 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Intersection scroll-reveal elements */
+    .reveal-element {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s var(--ease-custom), transform 1s var(--ease-custom);
+    }
+
+    .reveal-element.reveal-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title-wrapper {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-subtitle {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--text-main);
+      letter-spacing: 2px;
+    }
+
+    /* -------------------------------------------------------------
+       5. SECTION: OUR STORY (TIMELINE)
+       ------------------------------------------------------------- */
+    .timeline-container {
+      position: relative;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    /* Vertical line */
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold-primary) 10%, var(--gold-primary) 90%, transparent);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 60px;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .timeline-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    /* Central golden node */
+    .timeline-node {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--gold-primary);
+      border: 2px solid var(--bg-color);
+      box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.2);
+      z-index: 2;
+    }
+
+    .timeline-content {
+      width: 44%;
+      background-color: var(--card-bg);
+      border: 1px solid rgba(220, 215, 200, 0.4);
+      padding: 30px;
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+      position: relative;
+      transition: transform 0.4s var(--ease-custom), box-shadow 0.4s var(--ease-custom);
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+    }
+
+    .timeline-date {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .timeline-content h4 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .timeline-content p {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+
+    /* -------------------------------------------------------------
+       6. SECTION: WEDDING SCHEDULE
+       ------------------------------------------------------------- */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .schedule-card {
+      background-color: var(--card-bg);
+      border: 1px solid rgba(220, 215, 200, 0.4);
+      border-radius: 6px;
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-custom), box-shadow 0.4s var(--ease-custom);
+    }
+
+    .schedule-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.07);
+    }
+
+    .schedule-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+    }
+
+    .schedule-time {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--gold-primary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .schedule-card h4 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .schedule-card p {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .schedule-icon-wrapper {
+      margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: rgba(197, 160, 89, 0.08);
+      color: var(--gold-primary);
+      font-size: 18px;
+    }
+
+
+    /* -------------------------------------------------------------
+       7. SECTION: TRAVEL & DETAILS
+       ------------------------------------------------------------- */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .details-card {
+      background-color: var(--card-bg);
+      border: 1px solid rgba(220, 215, 200, 0.4);
+      padding: 40px 30px;
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .details-card-body h4 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .details-card-body p {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+    }
+
+    .details-action-btn {
+      align-self: flex-start;
+      padding: 10px 24px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background-color: transparent;
+      border: 1px solid var(--gold-primary);
+      color: var(--text-main);
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .details-action-btn:hover {
+      background-color: var(--gold-primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(197, 160, 89, 0.2);
+    }
+
+
+    /* -------------------------------------------------------------
+       8. SECTION: RSVP (INLINE WEB FORM)
+       ------------------------------------------------------------- */
+    .rsvp-section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 5%;
+      background-color: rgba(46, 61, 54, 0.03);
+    }
+
+    .rsvp-container {
+      max-width: 600px;
+      width: 100%;
+      background-color: var(--card-bg);
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      border-radius: 8px;
+      padding: 50px 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rsvp-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+    }
+
+    .rsvp-form-intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .rsvp-form-intro h3 {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+
+    .rsvp-form-intro p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .form-input {
+      padding: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      background-color: rgba(0, 0, 0, 0.01);
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold-primary);
+      background-color: #fff;
+    }
+
+    .attendance-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .selector-btn {
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 4px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background-color: transparent;
+      position: relative;
+    }
+
+    .selector-btn input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .selector-title {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .selector-desc {
+      display: block;
+      font-size: 8px;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .selector-btn:hover {
+      border-color: var(--gold-primary);
+      background-color: rgba(197, 160, 89, 0.02);
+    }
+
+    .selector-btn.selected {
+      border-color: var(--gold-primary);
+      background-color: rgba(197, 160, 89, 0.05);
+      box-shadow: 0 4px 10px rgba(197, 160, 89, 0.05);
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(197, 160, 89, 0.15);
+      transition: all 0.4s ease;
+    }
+
+    .form-submit-btn:hover {
+      box-shadow: 0 12px 25px rgba(197, 160, 89, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .form-success-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .form-success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--gold-primary);
+      font-size: 26px;
+      margin-bottom: 25px;
+      animation: scaleUp 0.6s var(--ease-custom);
+    }
+
+    .success-main-msg {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .success-sub-msg {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 350px;
+    }
+
+
+    /* -------------------------------------------------------------
+       9. RESPONSIVE DESIGN (TABLETS & MOBILE)
+       ------------------------------------------------------------- */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        /* Can implement burger menu, but keeping it minimalist and clean */
+      }
+
+      .section {
+        padding: 80px 6%;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      /* Story timeline collapsed to one side */
+      .timeline-container::before {
+        left: 20px;
+      }
+
+      .timeline-item {
+        flex-direction: row !important;
+        margin-bottom: 40px;
+      }
+
+      .timeline-node {
+        left: 20px;
+      }
+
+      .timeline-content {
+        width: calc(100% - 45px);
+        margin-left: 45px;
+        padding: 20px;
+      }
+
+      .form-group-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .form-group-row .form-group {
+        margin-bottom: 25px;
+      }
+    }
+
+    @media (max-height: 600px),
+    (max-width: 420px) {
+      .envelope-wrapper {
+        transform: scale(0.72) !important;
+      }
+
+      .envelope-wrapper.scene-focused .card-container {
+        transform: translateZ(80px) translateY(-10px) scale(1.08) !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Scrolling Main Container -->
+  <div class="main-scroll-wrapper" id="scroll-wrapper">
+
+    <!-- Header Navigation -->
+    <nav class="nav-bar" id="nav-bar">
+      <a href="#" class="nav-logo">S & T</a>
+      <ul class="nav-links">
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#details">Families</a></li>
+        <li><a href="#invited-by">Invited By</a></li>
+      </ul>
+    </nav>
+
+    <!-- Section 1: Hero Scene (Contains Envelope interaction) -->
+    <header class="hero-section" id="hero">
+      <div class="envelope-wrapper" id="envelope-wrapper">
+
+        <!-- Envelope Body (Back, flaps, and wax seal) -->
+        <div class="envelope-body" id="envelope-body">
+          <div class="envelope-back"></div>
+
+          <div class="envelope-flap-left"></div>
+          <div class="envelope-flap-right"></div>
+          <div class="envelope-flap-bottom"></div>
+
+          <div class="envelope-flap-top">
+            <div class="flap-outer"></div>
+            <div class="flap-inner"></div>
+          </div>
+
+          <div class="wax-seal" id="wax-seal">
+            <div class="seal-ring"></div>
+          </div>
+
+          <div class="open-prompt" id="open-prompt">Tap Seal to Open</div>
+        </div>
+
+        <!-- 3D Card (Sibling to Envelope Body) -->
+        <div class="card-container" id="card-container">
+          <div class="invitation-card" id="invitation-card">
+            <div class="paper-texture"></div>
+            <div class="shimmer-overlay" id="shimmer-overlay"></div>
+            <div class="card-border-outer">
+              <div class="card-border-inner"></div>
+            </div>
+
+            <div class="card-element card-header-top">Save the Date</div>
+
+            <div class="card-element card-couple-names">
+              <span class="foil-text">SaiPriya</span>
+              <span class="foil-text-ampersand">&</span>
+              <span class="foil-text">Thirupathi</span>
+            </div>
+
+            <div class="card-element card-tagline">
+              invite you to join in celebrating their wedding ceremony and reception
+            </div>
+
+            <div class="card-element card-divider"></div>
+
+            <div class="card-element card-datetime">
+              <div class="card-date">July 05, 2026</div>
+              <div class="card-time">8:45 AM</div>
+            </div>
+
+            <div class="card-element card-venue">
+              <div class="card-venue-name">RAJA FUNCTION HALL</div>
+              <div class="card-venue-address">ChinaMulkanur,Chigurumamidi,Karimnagar</div>
+            </div>
+
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scrolling arrow shown on unlock -->
+      <div class="scroll-indicator" id="scroll-indicator">
+        <span class="scroll-text">Scroll Down</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </header>
+
+
+
+    <!-- Section 3: Schedule -->
+    <section class="section" id="schedule">
+      <div class="section-title-wrapper reveal-element">
+        <span class="section-subtitle">The Big Day</span>
+        <h2 class="section-title">Wedding Schedule</h2>
+      </div>
+
+      <div class="schedule-grid">
+
+        <div class="schedule-card reveal-element">
+          <div class="schedule-icon-wrapper">💍</div>
+          <span class="schedule-time">08:4 5 AM</span>
+          <h4>The Ceremony</h4>
+          <p>Join with us in our Wedding.</p>
+        </div>
+
+        <div class="schedule-card reveal-element" style="transition-delay: 0.15s;">
+          <div class="schedule-icon-wrapper">🍸</div>
+          <span class="schedule-time">01:00 PM</span>
+          <h4>Lunch Follows On</h4>
+          <p>LUNCH.</p>
+        </div>
+
+        <div class="schedule-card reveal-element" style="transition-delay: 0.3s;">
+          <div class="schedule-icon-wrapper">🍽️</div>
+          <span class="schedule-time">3:00 PM</span>
+          <h4>PHOTO SESSION</h4>
+          <p>Capturing Moment with Bride & Groom.</p>
+        </div>
+
+        <div class="schedule-card reveal-element" style="transition-delay: 0.45s;">
+          <div class="schedule-icon-wrapper">🎵</div>
+          <span class="schedule-time">7:00 PM</span>
+          <h4>Dancing</h4>
+          <p>Dance the night in DJ.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 4: Family Details -->
+    <section class="section" id="details">
+      <div class="section-title-wrapper reveal-element">
+        <span class="section-subtitle">Our Families</span>
+        <h2 class="section-title">Family Details</h2>
+      </div>
+
+      <div class="details-grid">
+
+        <div class="details-card reveal-element">
+          <div class="details-card-body">
+            <span class="section-subtitle" style="margin-bottom: 15px; display: block; font-size: 11px;">Bride's
+              Family</span>
+            <h4
+              style="margin-bottom: 20px; font-family: var(--font-serif); font-size: 24px; font-weight: 400; border-bottom: 1px solid rgba(197,160,89,0.2); padding-bottom: 10px; color: var(--text-main);">
+              D/O. Chi.</h4>
+            <p
+              style="font-size: 13px; line-height: 1.8; color: var(--text-main); font-weight: 500; margin-bottom: 5px;">
+              Mr. Thatikonda Sampath Kumar & Mrs. Sarojana </p>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 25px; font-style: italic;">Parents of
+              the Bride</p>
+
+            <h4
+              style="margin-top: 25px; margin-bottom: 20px; font-family: var(--font-serif); font-size: 24px; font-weight: 400; border-bottom: 1px solid rgba(197,160,89,0.2); padding-bottom: 10px; color: var(--text-main);">
+              The Siblings</h4>
+            <p
+              style="font-size: 13px; line-height: 1.8; color: var(--text-main); font-weight: 500; margin-bottom: 5px;">
+              Thatikonda Naveen Kumar</p>
+            <p style="font-size: 11px; color: var(--text-muted); font-style: italic; margin-bottom: 15px;">Brother of
+              the Bride</p>
+          </div>
+        </div>
+
+        <div class="details-card reveal-element" style="transition-delay: 0.15s;">
+          <div class="details-card-body">
+            <span class="section-subtitle" style="margin-bottom: 15px; display: block; font-size: 11px;">Groom's
+              Family</span>
+            <h4
+              style="margin-bottom: 20px; font-family: var(--font-serif); font-size: 24px; font-weight: 400; border-bottom: 1px solid rgba(197,160,89,0.2); padding-bottom: 10px; color: var(--text-main);">
+              S/O. Smt.</h4>
+            <p
+              style="font-size: 13px; line-height: 1.8; color: var(--text-main); font-weight: 500; margin-bottom: 5px;">
+              Mr.Narsaiah & Mrs. Sri Dasari Swaroopa</p>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 25px; font-style: italic;">Parents of
+              the Groom</p>
+
+            <h4
+              style="margin-top: 25px; margin-bottom: 20px; font-family: var(--font-serif); font-size: 24px; font-weight: 400; border-bottom: 1px solid rgba(197,160,89,0.2); padding-bottom: 10px; color: var(--text-main);">
+              The Siblings</h4>
+            <p
+              style="font-size: 13px; line-height: 1.8; color: var(--text-main); font-weight: 500; margin-bottom: 5px;">
+              Dasari Shirisha & Anusha</p>
+            <p style="font-size: 11px; color: var(--text-muted); font-style: italic; margin-bottom: 15px;">Sister of the
+              Groom</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 5: Invited By -->
+    <section class="section" id="invited-by" style="background-color: rgba(46, 61, 54, 0.02); padding-bottom: 120px;">
+      <div class="section-title-wrapper reveal-element">
+        <span class="section-subtitle">Blessings & Invitation</span>
+        <h2 class="section-title">Invited By</h2>
+      </div>
+
+      <div class="reveal-element"
+        style="max-width: 650px; width: 100%; text-align: center; background-color: var(--card-bg); border: 1px solid rgba(197, 160, 89, 0.25); border-radius: 8px; padding: 45px 30px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03); position: relative; overflow: hidden; margin: 0 auto;">
+        <div
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--gold-primary) 0%, var(--gold-dark) 100%);">
+        </div>
+
+        <div style="margin-bottom: 30px;">
+          <p style="font-size: 14px; line-height: 1.8; color: var(--text-main); font-weight: 500; margin-bottom: 5px;">
+            Smt. & Sri Thatikonda Kanakalaxmi - Venkataiah Mudiraj</p>
+          <p style="font-size: 11px; color: var(--text-muted); font-style: italic;">Grandparents of the Bride</p>
+        </div>
+
+        <div style="margin-bottom: 35px; border-top: 1px dashed rgba(197, 160, 89, 0.2); padding-top: 25px;">
+          <p style="font-size: 14px; line-height: 1.8; color: var(--text-main); font-weight: 500; margin-bottom: 5px;">
+            Smt. & Sri Dasari Lachavva - Yellaiah Mudiraj</p>
+          <p style="font-size: 11px; color: var(--text-muted); font-style: italic;">Grandparents of the Groom</p>
+        </div>
+
+        <div style="margin-top: 30px; border-top: 1px solid rgba(197, 160, 89, 0.20); padding-top: 30px;">
+          <span class="section-subtitle"
+            style="font-size: 9px; letter-spacing: 2px; margin-bottom: 8px; display: block; color: var(--gold-primary);">With
+            Best Compliments From</span>
+          <h4
+            style="font-family: var(--font-serif); font-size: 24px; font-weight: 400; color: var(--text-main); letter-spacing: 2px;">
+            NEAR & DEAR</h4>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    /* -------------------------------------------------------------
+       1. CANVAS BACKGROUND: DUST PARTICLES
+       ------------------------------------------------------------- */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let particles = [];
+    const particleCount = 60;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class GoldParticle {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * canvas.height;
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + 20;
+        this.size = Math.random() * 1.8 + 0.6;
+        this.speedY = -(Math.random() * 0.5 + 0.15);
+        this.speedX = (Math.random() * 0.4 - 0.2);
+        this.opacity = Math.random() * 0.5 + 0.15;
+        this.fadeSpeed = Math.random() * 0.004 + 0.002;
+        this.swaySpeed = Math.random() * 0.02 + 0.005;
+        this.swayRange = Math.random() * 1.5 + 0.5;
+        this.swayAngle = Math.random() * Math.PI * 2;
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.swayAngle += this.swaySpeed;
+        this.x += this.speedX + Math.sin(this.swayAngle) * (this.swayRange * 0.05);
+
+        if (this.opacity < 0.15 || this.opacity > 0.75) {
+          this.fadeSpeed = -this.fadeSpeed;
+        }
+        this.opacity += this.fadeSpeed;
+
+        if (this.y < -20 || this.x < -20 || this.x > canvas.width + 20) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        if (this.size > 1.2) {
+          let gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2);
+          gradient.addColorStop(0, `rgba(245, 224, 169, ${this.opacity})`);
+          gradient.addColorStop(0.3, `rgba(197, 160, 89, ${this.opacity * 0.7})`);
+          gradient.addColorStop(1, 'rgba(197, 160, 89, 0)');
+          ctx.fillStyle = gradient;
+          ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
+        } else {
+          ctx.fillStyle = `rgba(197, 160, 89, ${this.opacity})`;
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new GoldParticle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+
+    /* -------------------------------------------------------------
+       2. CINEMATIC UNVEILING FLOW
+       ------------------------------------------------------------- */
+    const scrollWrapper = document.getElementById('scroll-wrapper');
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const waxSeal = document.getElementById('wax-seal');
+    const invitationCard = document.getElementById('invitation-card');
+    const shimmerOverlay = document.getElementById('shimmer-overlay');
+    const navBar = document.getElementById('nav-bar');
+    const scrollIndicator = document.getElementById('scroll-indicator');
+
+    let sequenceInitiated = false;
+
+    waxSeal.addEventListener('click', () => {
+      if (sequenceInitiated) return;
+      sequenceInitiated = true;
+
+      // Stage 1: Break seal
+      envelopeWrapper.classList.add('seal-broken');
+
+      // Stage 2: Open Flap
+      setTimeout(() => {
+        envelopeWrapper.classList.add('flap-open');
+      }, 500);
+
+      // Stage 3: Slide Card up
+      setTimeout(() => {
+        envelopeWrapper.classList.add('card-slide-out');
+      }, 1500);
+
+      // Stage 4: Focus Card, Show Nav & Enable scroll wrapper
+      setTimeout(() => {
+        envelopeWrapper.classList.add('scene-focused');
+
+        // Show Navigation bar
+        navBar.classList.add('visible');
+
+        // Show Bouncing Arrow indicator
+        scrollIndicator.classList.add('visible');
+
+        // Allow user to scroll through pages
+        scrollWrapper.style.overflowY = 'auto';
+
+        // Setup mouse listener for card tilts
+        initCard3DTilt();
+      }, 2900);
+    });
+
+
+    /* -------------------------------------------------------------
+       3. 3D CARD TILT & INTEGRATED GLINT SHIMMER EFFECT
+       ------------------------------------------------------------- */
+    let isTiltActive = false;
+
+    function initCard3DTilt() {
+      isTiltActive = true;
+      invitationCard.style.transform = "rotateX(5deg) rotateY(-5deg) translateZ(0px)";
+
+      document.addEventListener('mousemove', handleMouseMoveTilt);
+      document.addEventListener('mouseleave', handleMouseLeaveTilt);
+
+      if (window.DeviceOrientationEvent) {
+        window.addEventListener('deviceorientation', handleDeviceOrientationTilt, true);
+      }
+    }
+
+    function handleMouseMoveTilt(e) {
+      if (!isTiltActive) return;
+
+      const rect = invitationCard.getBoundingClientRect();
+      const cardWidth = rect.width;
+      const cardHeight = rect.height;
+
+      const mouseX = e.clientX - (rect.left + cardWidth / 2);
+      const mouseY = e.clientY - (rect.top + cardHeight / 2);
+
+      const maxTilt = 10;
+      const tiltX = -((mouseY / (cardHeight / 2)) * maxTilt);
+      const tiltY = (mouseX / (cardWidth / 2)) * maxTilt;
+
+      invitationCard.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(20px)`;
+
+      const shimmerX = (e.clientX - rect.left) / cardWidth * 100;
+      const shimmerY = (e.clientY - rect.top) / cardHeight * 100;
+      shimmerOverlay.style.background = `radial-gradient(
+        circle at ${shimmerX}% ${shimmerY}%, 
+        rgba(255, 255, 255, 0.45) 0%, 
+        rgba(255, 255, 255, 0.15) 30%, 
+        rgba(255, 255, 255, 0) 70%
+      )`;
+    }
+
+    function handleMouseLeaveTilt() {
+      if (!isTiltActive) return;
+      invitationCard.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+      invitationCard.style.transition = 'transform 0.8s cubic-bezier(0.25, 1, 0.5, 1)';
+
+      setTimeout(() => {
+        invitationCard.style.transition = 'transform 0.1s ease-out';
+      }, 800);
+    }
+
+    let lastBeta = 0;
+    let lastGamma = 0;
+
+    function handleDeviceOrientationTilt(e) {
+      if (!isTiltActive) return;
+
+      const beta = e.beta;
+      const gamma = e.gamma;
+
+      if (beta === null || gamma === null) return;
+
+      const targetTiltX = Math.min(Math.max(beta - 45, -12), 12);
+      const targetTiltY = Math.min(Math.max(gamma, -12), 12);
+
+      const smoothTiltX = lastBeta + (targetTiltX - lastBeta) * 0.15;
+      const smoothTiltY = lastGamma + (targetTiltY - lastGamma) * 0.15;
+
+      lastBeta = smoothTiltX;
+      lastGamma = smoothTiltY;
+
+      invitationCard.style.transform = `rotateX(${smoothTiltX}deg) rotateY(${smoothTiltY}deg) translateZ(10px)`;
+
+      const shimmerPctX = (smoothTiltY + 12) / 24 * 100;
+      const shimmerPctY = (smoothTiltX + 12) / 24 * 100;
+      shimmerOverlay.style.background = `radial-gradient(
+        circle at ${shimmerPctX}% ${shimmerPctY}%, 
+        rgba(255, 255, 255, 0.3) 0%, 
+        rgba(255, 255, 255, 0) 70%
+      )`;
+    }
+
+
+    /* -------------------------------------------------------------
+       4. SCROLL REVEAL (INTERSECTION OBSERVER)
+       ------------------------------------------------------------- */
+    const revealElements = document.querySelectorAll('.reveal-element');
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-active');
+          // Optional: unobserve once revealed to keep layout state
+          // observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: scrollWrapper,
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    });
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // Navigation smooth jumps (handling standard clicks manually to scroll wrapper rather than root window)
+    const navLinks = document.querySelectorAll('.nav-links a, .nav-logo');
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        if (targetId === '#' || targetId === '') {
+          scrollWrapper.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const targetSection = document.querySelector(targetId);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+
+  </script>
+</body>
+
+</html>
